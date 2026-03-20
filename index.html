@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multilingual Translation App</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <div class="page-shell">
+        <main class="translator-app">
+            <section class="hero">
+                <p class="eyebrow">Real-time Multilingual Translation</p>
+                <h1>Translate short messages instantly.</h1>
+                <p class="hero-copy">
+                    Enter up to 500 characters, switch languages, listen to both versions,
+                    and copy results without leaving the page.
+                </p>
+            </section>
+
+            <section class="translator-panel" aria-label="Translation interface">
+                <div class="language-selector">
+                    <label class="field-group">
+                        <span class="field-label">From</span>
+                        <select id="sourceLang" aria-label="Source language">
+                            <option value="auto">Detect Language</option>
+                            <option value="en" selected>English</option>
+                            <option value="fr">French</option>
+                            <option value="es">Spanish</option>
+                            <option value="de">German</option>
+                            <option value="it">Italian</option>
+                        </select>
+                    </label>
+
+                    <button type="button" id="swapBtn" class="swap-button" title="Swap languages" aria-label="Swap source and target languages">
+                        Swap
+                    </button>
+
+                    <label class="field-group">
+                        <span class="field-label">To</span>
+                        <select id="targetLang" aria-label="Target language">
+                            <option value="fr" selected>French</option>
+                            <option value="en">English</option>
+                            <option value="es">Spanish</option>
+                            <option value="de">German</option>
+                            <option value="it">Italian</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="translator-cards">
+                    <article class="translator-card input-card">
+                        <div class="card-heading">
+                            <span class="label-text">Original Text</span>
+                            <span class="card-badge">Max 500 characters</span>
+                        </div>
+                        <textarea id="inputText" placeholder="Type a message to translate" maxlength="500" aria-label="Input text">Hello, how are you</textarea>
+                        <div class="card-footer">
+                            <div class="actions">
+                                <button type="button" class="action-button" id="listenInput">Listen</button>
+                                <button type="button" class="action-button" id="copyInput">Copy</button>
+                            </div>
+                            <div class="char-counter">
+                                <span id="charCount">18</span>/500
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="translator-card output-card">
+                        <div class="card-heading">
+                            <span class="label-text">Translated Text</span>
+                            <span id="statusPill" class="card-badge muted">Ready</span>
+                        </div>
+                        <textarea id="outputText" placeholder="Your translation will appear here" readonly aria-label="Translated text"></textarea>
+                        <div class="card-footer">
+                            <div class="actions">
+                                <button type="button" class="action-button" id="listenOutput">Listen</button>
+                                <button type="button" class="action-button" id="copyOutput">Copy</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="footer-row">
+                    <div class="feedback" aria-live="polite">
+                        <p id="loading" class="loading hidden">Translating...</p>
+                        <p id="error" class="error hidden"></p>
+                        <p id="helperText" class="helper-text">Debounced auto-translate runs while you type. Use the button any time for an immediate request.</p>
+                    </div>
+                    <button type="button" id="translateBtn" class="translate-button">Translate</button>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="main.js"></script>
+</body>
+</html>
